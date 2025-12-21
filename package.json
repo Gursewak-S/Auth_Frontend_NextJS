@@ -13,15 +13,18 @@
     "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,css,scss,md}\""
   },
   "dependencies": {
+    "@google/generative-ai": "^0.24.1",
     "@hookform/resolvers": "^5.2.2",
     "@reduxjs/toolkit": "^2.9.1",
-    "axios": "^1.12.2",
+    "axios": "^1.13.2",
     "next": "^14.0.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-hook-form": "^7.63.0",
+    "react-markdown": "^10.1.0",
     "react-redux": "^9.2.0",
     "redux-persist": "^6.0.0",
+    "remark-gfm": "^4.0.1",
     "secure-ls": "^2.0.0",
     "yup": "^1.7.1"
   },
@@ -29,6 +32,8 @@
     "@types/node": "^20.10.0",
     "@types/react": "^18.2.45",
     "@types/react-dom": "^18.2.18",
+    "@typescript-eslint/eslint-plugin": "^8.50.0",
+    "@typescript-eslint/parser": "^8.50.0",
     "eslint": "^8.54.0",
     "eslint-config-next": "^14.0.0",
     "eslint-config-prettier": "^10.1.8",

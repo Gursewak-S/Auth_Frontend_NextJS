@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { PROTECTED_ROUTES, AUTH_ROUTES } from "@/constants/commonConstant";
 
 /**
  * Next.js Middleware for route protection
@@ -10,10 +11,10 @@ export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // Define protected routes that require authentication
-  const protectedRoutes = ["/dashboard"];
+  const protectedRoutes = PROTECTED_ROUTES;
 
   // Define auth routes that should redirect to dashboard if already authenticated
-  const authRoutes = ["/login", "/register"];
+  const authRoutes = AUTH_ROUTES;
 
   // Check if the current route is protected
   const isProtectedRoute = protectedRoutes.some((route) => pathname.startsWith(route));

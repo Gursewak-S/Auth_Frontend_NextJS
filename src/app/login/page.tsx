@@ -11,25 +11,24 @@ import * as yup from "yup";
 import { loginUser, clearErrors } from "@/lib/slices/authSlice";
 import { AppDispatch, AppRootState } from "@/lib/store";
 import { UserLogin } from "@/types";
+import { ROUTES, API_ENDPOINTS } from "@/constants/commonConstant";
 
-/**
- * Login Page Component for Next.js
- * Following coding rules: camelCase, double quotes, semicolons, proper typing
- */
-
-// Define validation rules for our login form
+// Login validation schema
 const loginSchema = yup.object({
   email: yup
     .string()
     .required("Email is required")
-    .email("Invalid email format"),
-
+    .email("Please enter a valid email"),
   password: yup
     .string()
     .required("Password is required")
     .min(6, "Password must be at least 6 characters"),
 });
 
+/**
+ * Login Page Component for Next.js
+ * Following coding rules: camelCase, double quotes, semicolons, proper typing
+ */
 export default function LoginPage() {
   const dispatch = useDispatch<AppDispatch>();
   const { loading, error, isAuthenticated } = useSelector((state: AppRootState) => state.auth);
@@ -43,7 +42,7 @@ export default function LoginPage() {
   // Redirect if already authenticated
   useEffect(() => {
     if (isAuthenticated) {
-      router.push("/dashboard");
+      router.push(ROUTES.DASHBOARD);
     }
   }, [isAuthenticated, router]);
 
@@ -60,7 +59,7 @@ export default function LoginPage() {
   };
 
   const handleGoogleSignIn = (): void => {
-    window.location.href = `${process.env.NEXT_PUBLIC_API_URL}/auth/google`;
+    window.location.href = `${process.env.NEXT_PUBLIC_API_URL}${API_ENDPOINTS.AUTH.GOOGLE}`;
   };
 
   return (
@@ -131,7 +130,7 @@ export default function LoginPage() {
           </button>
 
           <p className="auth-redirect">
-            Don&apos;t have an account? <Link href="/register">Register here</Link>
+            Don&apos;t have an account? <Link href={ROUTES.REGISTER}>Register here</Link>
           </p>
         </div>
       </div>

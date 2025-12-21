@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 
 import { googleLogin } from "@/lib/slices/authSlice";
 import { AppDispatch } from "@/lib/store";
+import { ROUTES } from "@/constants/commonConstant";
 
 /**
  * Google OAuth Callback Page Component for Next.js
@@ -26,7 +27,7 @@ export default function GoogleCallbackPage() {
     if (error) {
       // Handle OAuth error
       console.error("Google OAuth error:", error);
-      router.push("/login?error=google_auth_failed");
+      router.push(`${ROUTES.LOGIN}?error=google_auth_failed`);
       return;
     }
 
@@ -36,16 +37,16 @@ export default function GoogleCallbackPage() {
         .unwrap()
         .then(() => {
           // Success - redirect to dashboard
-          router.push("/dashboard");
+          router.push(ROUTES.DASHBOARD);
         })
         .catch((error: unknown) => {
           // Error - redirect to login
           console.error("Google login failed:", error);
-          router.push("/login?error=google_auth_failed");
+          router.push(`${ROUTES.LOGIN}?error=google_auth_failed`);
         });
     } else {
       // No token received, redirect to login
-      router.push("/login?error=no_token");
+      router.push(`${ROUTES.LOGIN}?error=no_token`);
     }
   }, [searchParams, router, dispatch]);
 

@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
+import { useRouter } from "next/navigation";
 
 import { getCurrentUser, deleteAccount } from "@/lib/slices/authSlice";
 import { AppDispatch, AppRootState } from "@/lib/store";
@@ -12,6 +13,7 @@ import { AppDispatch, AppRootState } from "@/lib/store";
  */
 export default function DashboardPage() {
   const dispatch = useDispatch<AppDispatch>();
+  const router = useRouter();
   const { user, loading, error, isAuthenticated } = useSelector(
     (state: AppRootState) => state.auth
   );
@@ -25,13 +27,17 @@ export default function DashboardPage() {
     updatedAt: new Date().toISOString(),
   };
 
+  // Redirect to login if not authenticated
   useEffect(() => {
-    console.log("Dashboard mounted - Auth state:", { user, loading, error, isAuthenticated });
+    if (!isAuthenticated) {
+      router.push("/login");
+      return;
+    }
+    
     if (isAuthenticated && !user && !loading) {
-      console.log("Fetching user data...");
       dispatch(getCurrentUser());
     }
-  }, [dispatch, user, isAuthenticated, loading, error]);
+  }, [dispatch, user, isAuthenticated, loading, error, router]);
 
   // Handle account deletion
   const handleDeleteAccount = (): void => {

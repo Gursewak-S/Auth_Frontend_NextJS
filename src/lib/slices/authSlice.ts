@@ -1,14 +1,7 @@
 import { createSlice, createAsyncThunk, PayloadAction } from "@reduxjs/toolkit";
 
 import { authAPI } from "@/lib/api";
-import {
-  AuthState,
-  User,
-  UserLogin,
-  UserRegistration,
-  UserProfile,
-  AuthResponse,
-} from "@/types";
+import { AuthState, User, UserLogin, UserRegistration, UserProfile, AuthResponse } from "@/types";
 import secureStorage from "@/utils/secureStorage";
 
 import { AppRootState } from "../store";
@@ -147,14 +140,34 @@ export const deleteAccount = createAsyncThunk<null, void, { rejectValue: string 
 
 // Initialize auth state from storage
 export const initializeAuth = createAsyncThunk<
-  { token: string | null; isAuthenticated: boolean },
+  { token: string | null; isAuthenticated: boolean; user?: User },
   void
 >("auth/initialize", async () => {
   const token = secureStorage.getItem("token");
-  return {
-    token,
-    isAuthenticated: Boolean(token),
-  };
+  
+  if (!token) {
+    return {
+      token: null,
+      isAuthenticated: false,
+    };
+  }
+
+  try {
+    // Validate token by fetching user data
+    const userData = await authAPI.getUser();
+    return {
+      token,
+      isAuthenticated: true,
+      user: userData,
+    };
+  } catch (error) {
+    // Token is invalid, clear it
+    secureStorage.removeItem("token");
+    return {
+      token: null,
+      isAuthenticated: false,
+    };
+  }
 });
 
 // Create the auth slice
@@ -171,6 +184,9 @@ const authSlice = createSlice({
     builder.addCase(initializeAuth.fulfilled, (state, action) => {
       state.token = action.payload.token;
       state.isAuthenticated = action.payload.isAuthenticated;
+      if (action.payload.user) {
+        state.user = action.payload.user;
+      }
     });
 
     // Google Login cases

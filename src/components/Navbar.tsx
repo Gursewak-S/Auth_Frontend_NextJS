@@ -1,11 +1,13 @@
 "use client";
 
+import React from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 
 import { logoutUser } from "@/lib/slices/authSlice";
 import { AppDispatch, AppRootState } from "@/lib/store";
+import { ROUTES } from "@/constants/commonConstant";
 
 /**
  * Navigation Bar Component for Next.js
@@ -18,7 +20,7 @@ export default function Navbar() {
 
   const handleLogout = (): void => {
     dispatch(logoutUser());
-    router.push("/login");
+    router.push(ROUTES.LOGIN);
   };
 
   return (
@@ -30,10 +32,10 @@ export default function Navbar() {
           {isAuthenticated ? (
             <>
               <li>
-                <Link href="/dashboard">Dashboard</Link>
+                <Link href={ROUTES.DASHBOARD}>Dashboard</Link>
               </li>
               <li>
-                <Link href="/users">Users</Link>
+                <Link href={ROUTES.USERS}>Users</Link>
               </li>
               <li>
                 <button onClick={handleLogout} className="btn">
@@ -44,10 +46,10 @@ export default function Navbar() {
           ) : (
             <>
               <li>
-                <Link href="/login">Login</Link>
+                <Link href={ROUTES.LOGIN}>Login</Link>
               </li>
               <li>
-                <Link href="/register">Register</Link>
+                <Link href={ROUTES.REGISTER}>Register</Link>
               </li>
             </>
           )}

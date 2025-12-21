@@ -5,6 +5,7 @@ import { persistReducer, persistStore } from "redux-persist";
 import secureReduxStorage from "@/utils/secureReduxStorage";
 
 import authReducer from "./slices/authSlice";
+import usersReducer from "./slices/usersSlice";
 
 /**
  * Redux store configuration with persistence for Next.js
@@ -15,13 +16,13 @@ import authReducer from "./slices/authSlice";
 const persistConfig = {
   key: "root", // key for secure storage
   storage: secureReduxStorage,
-  whitelist: ["auth"], // only persist auth
+  whitelist: ["auth"], // only persist auth, not users data
 };
 
 // Combine all reducers
 const rootReducer = combineReducers({
   auth: authReducer,
-  // Add more reducers here as your app grows
+  users: usersReducer,
 });
 
 // Create persisted reducer

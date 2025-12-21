@@ -51,7 +51,7 @@ class SecureStorage implements SecureStorageInterface {
    */
   setItem(key: string, value: string): void {
     if (typeof window === "undefined") return; // Skip on server side
-    
+
     try {
       if (this.secureLS) {
         this.secureLS.set(key, value);
@@ -73,7 +73,7 @@ class SecureStorage implements SecureStorageInterface {
    */
   getItem(key: string): string | null {
     if (typeof window === "undefined") return null; // Skip on server side
-    
+
     try {
       if (this.secureLS) {
         const value = this.secureLS.get(key);
@@ -96,7 +96,7 @@ class SecureStorage implements SecureStorageInterface {
    */
   removeItem(key: string): void {
     if (typeof window === "undefined") return; // Skip on server side
-    
+
     try {
       if (this.secureLS) {
         this.secureLS.remove(key);
@@ -117,7 +117,7 @@ class SecureStorage implements SecureStorageInterface {
    */
   clear(): void {
     if (typeof window === "undefined") return; // Skip on server side
-    
+
     try {
       if (this.secureLS) {
         this.secureLS.removeAll();

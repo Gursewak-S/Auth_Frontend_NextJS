@@ -13,10 +13,10 @@ const nextConfig = {
     if (dev && !isServer) {
       // Optimize module resolution
       config.resolve.symlinks = false;
-      
+
       // Cache optimizations
       config.cache = {
-        type: 'filesystem',
+        type: "filesystem",
         buildDependencies: {
           config: [__filename],
         },
@@ -30,8 +30,8 @@ const nextConfig = {
   async redirects() {
     return [
       {
-        source: '/',
-        destination: '/login',
+        source: "/",
+        destination: "/login",
         permanent: false,
       },
     ];

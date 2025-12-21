@@ -43,16 +43,19 @@ src/
 ## 🛠️ Installation
 
 1. **Install dependencies:**
+
    ```bash
    npm install
    ```
 
 2. **Set up environment variables:**
+
    ```bash
    cp .env.example .env.local
    ```
-   
+
    Update `.env.local` with your configuration:
+
    ```env
    NEXT_PUBLIC_API_URL=http://localhost:5000/api
    NEXT_PUBLIC_ENCRYPTION_SECRET=your-super-secret-encryption-key-here
@@ -60,6 +63,7 @@ src/
    ```
 
 3. **Start the development server:**
+
    ```bash
    npm run dev
    ```
@@ -81,6 +85,7 @@ src/
 ## 🔐 Authentication Flow
 
 ### Email/Password Authentication
+
 1. User enters credentials on login/register page
 2. Form validation with Yup schemas
 3. API call to backend authentication service
@@ -89,6 +94,7 @@ src/
 6. Automatic redirect to dashboard
 
 ### Google OAuth Flow
+
 1. User clicks "Continue with Google"
 2. Redirect to backend Google OAuth endpoint
 3. Google authentication and consent
@@ -118,6 +124,7 @@ src/
 ## 🔄 State Management
 
 ### Redux Store Structure
+
 ```typescript
 {
   auth: {
@@ -131,6 +138,7 @@ src/
 ```
 
 ### Available Actions
+
 - `loginUser` - Authenticate with email/password
 - `registerUser` - Create new account
 - `googleLogin` - Google OAuth authentication
@@ -143,6 +151,7 @@ src/
 ## 🌐 API Integration
 
 ### Service Layer
+
 - Axios-based HTTP client
 - Automatic token attachment
 - Error handling and retry logic
@@ -150,6 +159,7 @@ src/
 - RESTful endpoint structure
 
 ### Endpoints
+
 - `POST /auth/register` - User registration
 - `POST /auth/login` - User login
 - `GET /auth/user` - Get current user
@@ -168,18 +178,22 @@ src/
 ## 🚀 Deployment
 
 ### Build for Production
+
 ```bash
 npm run build
 npm start
 ```
 
 ### Environment Variables
+
 Ensure all required environment variables are set:
+
 - `NEXT_PUBLIC_API_URL` - Backend API URL
 - `NEXT_PUBLIC_ENCRYPTION_SECRET` - Encryption key
 - `NEXT_PUBLIC_GOOGLE_CLIENT_ID` - Google OAuth client ID
 
 ### Deployment Platforms
+
 - **Vercel** (Recommended for Next.js)
 - **Netlify**
 - **AWS Amplify**
@@ -209,12 +223,14 @@ npm run format:check
 ## 🔧 Development Guidelines
 
 ### Code Style
+
 - **TypeScript**: Strict mode enabled
 - **ESLint**: Comprehensive linting rules
 - **Prettier**: Consistent code formatting
 - **Naming**: camelCase for variables, PascalCase for components
 
 ### Best Practices
+
 - Component composition over inheritance
 - Custom hooks for reusable logic
 - Proper error boundaries
@@ -245,6 +261,7 @@ This project is licensed under the MIT License.
 ### Support
 
 For support and questions:
+
 - Check the documentation
 - Review existing issues
 - Create a new issue with details

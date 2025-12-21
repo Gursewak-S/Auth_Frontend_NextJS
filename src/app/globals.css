@@ -84,8 +84,8 @@ html {
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial,
-    sans-serif;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   color: var(--gray-800);
   min-height: 100vh;
@@ -750,29 +750,29 @@ body {
     margin: var(--spacing-2) auto;
     max-width: calc(100% - var(--spacing-4));
   }
-  
+
   .filters-section {
     padding: var(--spacing-3);
   }
-  
+
   .filter-controls {
     flex-direction: column;
   }
-  
+
   .filter-select {
     min-width: auto;
   }
-  
+
   .table-wrapper {
     max-height: 400px;
   }
-  
+
   .users-table th,
   .users-table td {
     padding: var(--spacing-2);
     font-size: var(--font-size-xs);
   }
-  
+
   .user-avatar {
     width: 30px;
     height: 30px;

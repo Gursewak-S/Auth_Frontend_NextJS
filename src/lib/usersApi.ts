@@ -34,13 +34,13 @@ export interface UsersApiResponse {
 const generateMockUsers = (count: number, startId: number = 1): User[] => {
   const statuses: User["status"][] = ["active", "inactive", "pending"];
   const domains = ["gmail.com", "yahoo.com", "hotmail.com", "outlook.com", "company.com"];
-  
+
   return Array.from({ length: count }, (_, index) => {
     const id = startId + index;
     const firstName = `User${id}`;
     const lastName = `Test${id}`;
     const domain = domains[Math.floor(Math.random() * domains.length)];
-    
+
     return {
       id,
       name: `${firstName} ${lastName}`,
@@ -61,14 +61,9 @@ const MOCK_USERS = generateMockUsers(500);
  */
 export const fetchUsers = async (params: UsersApiParams): Promise<UsersApiResponse> => {
   // Simulate network delay
-  await new Promise(resolve => setTimeout(resolve, Math.random() * 1000 + 500));
-  
-  const {
-    offset = 0,
-    limit = 20,
-    search = "",
-    status = ""
-  } = params;
+  await new Promise((resolve) => setTimeout(resolve, Math.random() * 1000 + 500));
+
+  const { offset = 0, limit = 20, search = "", status = "" } = params;
 
   // Filter users based on search and filters
   let filteredUsers = MOCK_USERS;
@@ -76,15 +71,16 @@ export const fetchUsers = async (params: UsersApiParams): Promise<UsersApiRespon
   // Search filter
   if (search) {
     const searchLower = search.toLowerCase();
-    filteredUsers = filteredUsers.filter(user =>
-      user.name.toLowerCase().includes(searchLower) ||
-      user.email.toLowerCase().includes(searchLower)
+    filteredUsers = filteredUsers.filter(
+      (user) =>
+        user.name.toLowerCase().includes(searchLower) ||
+        user.email.toLowerCase().includes(searchLower)
     );
   }
 
   // Status filter
   if (status && status !== "all") {
-    filteredUsers = filteredUsers.filter(user => user.status === status);
+    filteredUsers = filteredUsers.filter((user) => user.status === status);
   }
 
   // Pagination

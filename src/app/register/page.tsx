@@ -11,6 +11,7 @@ import * as yup from "yup";
 import { registerUser, clearErrors } from "@/lib/slices/authSlice";
 import { AppDispatch, AppRootState } from "@/lib/store";
 import { UserRegistration } from "@/types";
+import { ROUTES, API_ENDPOINTS } from "@/constants/commonConstant";
 
 /**
  * Register Page Component for Next.js
@@ -47,7 +48,7 @@ export default function RegisterPage() {
   // Redirect if already authenticated
   useEffect(() => {
     if (isAuthenticated) {
-      router.push("/dashboard");
+      router.push(ROUTES.DASHBOARD);
     }
   }, [isAuthenticated, router]);
 
@@ -64,7 +65,7 @@ export default function RegisterPage() {
   };
 
   const handleGoogleSignIn = (): void => {
-    window.location.href = `${process.env.NEXT_PUBLIC_API_URL}/auth/google`;
+    window.location.href = `${process.env.NEXT_PUBLIC_API_URL}${API_ENDPOINTS.AUTH.GOOGLE}`;
   };
 
   return (
@@ -153,7 +154,7 @@ export default function RegisterPage() {
           </button>
 
           <p className="auth-redirect">
-            Already have an account? <Link href="/login">Sign in here</Link>
+            Already have an account? <Link href={ROUTES.LOGIN}>Sign in here</Link>
           </p>
         </div>
       </div>
